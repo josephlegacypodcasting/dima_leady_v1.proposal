@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dima, Leadey, V1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical explainer for the team taking over the system
+   IDEA a control-room schematic of the outbound machine Anfloy runs
+   PICTURE the 8-station route a lead travels, then the wiring diagram
+   COLOUR Market Better brand: cream #EFEADC, ink #161519, purple #432EAD hero bands, orange-red #FF4124 accent
+   TYPE Poppins 400-700 (brand), Inter for small diagram labels
+   LAYOUT finding + readout strip, full-width route; stacked bands below; phone stacks vertically */
+:root{color-scheme:light dark;--bg:light-dark(#EFEADC,#161519);--panel:light-dark(#E6E0CE,#1D1B22);--ink:light-dark(#161519,#EFEADC);--soft:light-dark(#57545F,#B3AFBD);--line:light-dark(#AFA893,#4C4856);--rule:light-dark(#D6CFBB,#2E2B36);--red:#FF4124;--redt:light-dark(#FFE0D8,#3D1B14);--card:light-dark(#FAF7EF,#211F27);--purple:#432EAD;--lav:#ADA4D0}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,sans-serif;font-weight:600;letter-spacing:-.015em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);font-weight:700;text-wrap:balance;max-width:22ch}
+h2{font-size:clamp(24px,2.8vw,32px);font-weight:700;text-wrap:balance;max-width:30ch}
+h3{font-size:17px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.panel{background:var(--panel)}
+.lead{font-size:17px;color:var(--soft);max-width:68ch;margin-top:14px}
+.sec-head{display:grid;gap:10px;margin-bottom:28px}
+.sec-head p{color:var(--soft);max-width:72ch}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:28px}
+.readout div{background:var(--panel);padding:14px 16px}
+.readout b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 Poppins,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout span{font-size:13px;color:var(--soft)}
+.route{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:40px}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:6px;border-radius:3px;background:var(--ink)}
+.token{position:absolute;top:17px;left:4%;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 30%,transparent);animation:ride 9s linear infinite}
+@keyframes ride{from{left:4%}to{left:calc(96% - 16px)}}
+.st{position:relative;display:grid;gap:6px;align-content:start}
+.dot{width:50px;height:50px;border-radius:50%;background:var(--bg);border:6px solid var(--ink);display:grid;place-items:center;font:700 17px Poppins,sans-serif;position:relative;z-index:1}
+.st h3{margin-top:8px}
+.st p{font-size:14px;color:var(--soft);line-height:1.4}
+.tool{font-size:13px;font-weight:600;display:inline-block;padding:3px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);width:max-content;max-width:100%}
+.tool.r{border-color:var(--red);background:var(--redt)}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--soft);margin-top:24px;align-items:center}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1.5px solid var(--line)}
+.key i.r{border-color:var(--red);background:var(--redt)}
+.scroll{overflow-x:auto}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--soft);margin-top:12px;max-width:80ch}
+.arch{min-width:860px;width:100%;height:auto;display:block}
+.arch text{font-family:Inter,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.bar{display:flex;height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.bar div{display:grid;place-items:center;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;border-right:1px solid var(--bg)}
+.rows{display:grid;gap:12px;margin-top:22px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
+.row .t{height:14px;border-radius:7px;background:var(--rule)}
+.row .t span{display:block;height:100%;border-radius:7px;background:var(--ink)}
+.row .t span.r{background:var(--red)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--soft);padding:8px 10px;border-bottom:1.5px solid var(--ink)}
+td{padding:11px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap;border:1px solid var(--line)}
+.c-mb{background:var(--panel)}
+.c-an{background:var(--redt);border-color:var(--red)}
+.f-keep{background:#1f7a4d;color:#fff;border-color:#1f7a4d}
+.f-adapt{background:#432EAD;color:#fff;border-color:#432EAD}
+.f-repl{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.f-ret{background:transparent;color:var(--soft)}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.app{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start}
+.app .who{font-size:13px;color:var(--soft)}
+.app p{font-size:14.5px}
+.app a{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.tree{font-size:15px;display:grid;gap:0;border-left:2px solid var(--ink);margin-left:8px}
+.tree div{position:relative;padding:10px 0 10px 26px}
+.tree div::before{content:"";position:absolute;left:0;top:22px;width:18px;height:2px;background:var(--ink)}
+.tree b{font-family:Poppins,sans-serif;font-size:16px}
+.tree span{display:block;color:var(--soft);font-size:14px}
+.steps{display:grid;gap:14px;counter-reset:s}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.steps div::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.dash{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:18px;display:grid;gap:14px}
+.dash .m{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px}
+.dash .m div{border:1px solid var(--rule);border-radius:8px;padding:10px;font-size:13px;color:var(--soft)}
+.dash .m div b{display:block;height:20px;width:60%;border-radius:4px;background:var(--rule);margin-bottom:6px}
+.foot{font-size:13px;color:var(--soft);border-top:1px solid var(--rule)}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--rule);overflow-x:auto}
+.tabs a{flex:none;text-decoration:none;font:600 14px Poppins,sans-serif;padding:10px 18px;border-radius:999px;color:var(--soft);min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--red);color:#fff}
+.tabs a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.map{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,13em) 40px minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--rule);border-radius:6px}
+.mrow .old{font-weight:600;color:var(--soft);text-decoration:line-through;text-decoration-color:var(--red)}
+.mrow .arr{font-size:22px;text-align:center;color:var(--line)}
+.mrow .new{font-weight:600}
+.mrow p{font-size:14px;color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start}
+.box ul{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:4px}
+.mono{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.warn{border-color:var(--red);background:var(--redt)}
+.seq{background:var(--ink);color:var(--bg);border-radius:6px;padding:18px 20px;display:grid;gap:6px}
+.seq p{color:color-mix(in srgb,var(--bg) 78%,var(--ink))}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.br{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--ink);border-radius:6px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.br.stop{border-top-color:var(--red)}
+.br.go{border-top-color:#1f7a4d}
+.br p{font-size:14px;color:var(--soft)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.flow span{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.flow i{font-style:normal;color:var(--soft)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.person{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px}
+.person b{display:block;font-family:Poppins,sans-serif;font-size:16px}
+.person span{font-size:14px;color:var(--soft)}
+.todo{display:grid}
+.todo div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+html{scroll-padding-top:72px}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}.mrow p{grid-column:1/-1}}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}.mrow .arr{display:none}}
+.pflow{min-width:720px;width:100%;height:auto;display:block}
+.pflow text{font-family:Inter,sans-serif}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);padding:4px;border-radius:6px}
+.seg button,.ghost,.open{font:600 14px Poppins,sans-serif;min-height:40px;padding:8px 14px;border-radius:8px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--purple);color:#fff}
+.seg .ct{opacity:.6;margin-left:4px}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.mock-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.mock{background:var(--panel);border-radius:6px;padding:18px;border:1px solid var(--rule)}
+.src{position:sticky;top:76px;background:var(--ink);color:var(--bg);border-radius:6px;padding:16px;display:grid;gap:8px}
+.src p{font-size:14.5px;color:color-mix(in srgb,var(--bg) 80%,var(--ink))}
+.src.flash{animation:fl .5s}
+@keyframes fl{from{transform:scale(.97)}to{transform:none}}
+.mh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:14px}
+.mh h3{display:flex;gap:10px;align-items:center;font-size:20px}
+.mh>span{font-size:13px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.cc{background:var(--card);border-radius:6px;padding:14px;display:grid;gap:10px;border:1px solid var(--rule)}
+.ch{display:flex;align-items:center;gap:8px}
+.ch b{flex:1}
+.av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:#432EAD;color:#fff;font:700 12px Inter,sans-serif;flex:none}
+.pill{font:600 12px Poppins,sans-serif;padding:4px 9px;border-radius:20px;border:0;background:var(--redt);color:var(--ink);cursor:pointer}
+.pill.on{background:#d6f0e0;color:#14532d}
+.k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.kpi{all:unset;box-sizing:border-box;display:grid;gap:2px;background:var(--bg);border-radius:8px;padding:8px;cursor:pointer;border:1px solid transparent}
+.kpi:hover,.pane:hover,.prog:hover{border-color:var(--red)}
+.kpi:focus-visible{outline:2px solid var(--red)}
+.kpi b{font:700 18px Poppins,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:12px;color:var(--soft)}
+.kpi i{font-style:normal;font-size:11.5px;color:var(--red)}
+.prog{all:unset;display:block;height:8px;border-radius:4px;background:var(--rule);cursor:pointer;border:1px solid transparent}
+.prog span{display:block;height:100%;border-radius:4px;background:#1f7a4d}
+.cc small{font-size:12.5px;color:var(--soft);margin-top:-6px}
+.row2{display:flex;gap:8px}
+.open{background:var(--red);color:#fff;border-radius:999px}
+.ghost{background:var(--bg);border:1px solid var(--line)}
+.kstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin-bottom:12px}
+.kstrip .kpi{background:var(--card);padding:12px}
+.kstrip .kpi b{font-size:24px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pane{all:unset;box-sizing:border-box;background:var(--card);border-radius:6px;padding:14px;display:grid;gap:10px;align-content:start;cursor:pointer;border:1px solid transparent;font-size:14px}
+.pane ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.pane li{padding-left:20px;position:relative;color:var(--soft);font-size:13px}
+.pane li::before{content:"";position:absolute;left:0;top:4px;width:10px;height:10px;border-radius:50%;border:2px solid var(--line)}
+.pane li.d{color:var(--ink)}
+.pane li.d::before{background:#1f7a4d;border-color:#1f7a4d}
+.pane li.p::before{border-color:var(--red)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px}
+.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.bars span{width:100%;background:var(--ink);border-radius:4px 4px 0 0}
+.bars em{font-style:normal;font-size:11px;color:var(--soft)}
+.mt{display:grid;gap:2px;padding:8px 0;border-top:1px solid var(--rule)}
+.mt span{font-size:12.5px;color:var(--soft)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rule{background:var(--panel);border-radius:6px;padding:14px;display:grid;gap:4px;border-left:4px solid var(--ink)}
+.rule span{font-size:14px;color:var(--soft)}
+.gax{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;height:26px}
+.gax div,.grow div{position:relative}
+.gax i{position:absolute;font-style:normal;font-size:12.5px;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
+.gax em,.grow em{position:absolute;top:0;bottom:0;width:2px;background:var(--red)}
+.grow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:8px 0;border-top:1px solid var(--rule);cursor:pointer;font-size:14.5px}
+.grow div{height:24px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/4.43 - 1px),var(--rule) 0 calc(100%/4.43))}
+.grow u{position:absolute;top:4px;height:16px;border-radius:8px;background:var(--ink)}
+.grow s{position:absolute;top:3px;width:18px;height:18px;background:var(--red);transform:rotate(45deg)}
+.grow[aria-pressed=true]{font-weight:600}
+.grow[aria-pressed=true] u{background:var(--red)}
+.grow:focus-visible{outline:2px solid var(--red)}
+.qs{display:grid}
+.q{display:grid;grid-template-columns:22px auto minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.q input{width:20px;height:20px;margin:2px 0 0;accent-color:#1f7a4d}
+.q input:checked~span:last-child{text-decoration:line-through;color:var(--soft)}
+.later{display:grid;gap:10px}
+.lt{display:grid;grid-template-columns:4em minmax(0,1fr);gap:12px;padding:14px;border-radius:6px;background:var(--panel)}
+.lt b{font:700 20px Poppins,sans-serif}
+.lt span{font-size:14.5px}
+@media(max-width:900px){.mock-wrap{grid-template-columns:minmax(0,1fr)}.src{position:static;order:-1}.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rules{grid-template-columns:minmax(0,1fr)}.gax,.grow{grid-template-columns:minmax(0,1fr)}.gax span{display:none}.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.pk{display:none}}
+.dqg{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.dqb{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:16px 18px}
+.dqb h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.dqb h3 span{font:500 13px Poppins,sans-serif;color:var(--soft);white-space:nowrap}
+.dqb .q:last-child{border-bottom:0}
+.qq{grid-template-columns:24px minmax(0,1fr);cursor:default}
+.q .qn{font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.dqg{grid-template-columns:minmax(0,1fr)}}
+.jgrid{display:grid;grid-template-columns:11em repeat(7,minmax(118px,1fr));gap:4px;min-width:980px}
+.jh{font:600 14px Poppins,sans-serif;padding:8px 10px;border-bottom:3px solid var(--ink)}
+.jh.on{border-color:var(--red)}
+.jl{font:600 13.5px Poppins,sans-serif;padding:10px;border-radius:8px;display:flex;align-items:center}
+.jc{font-size:13px;line-height:1.4;padding:10px;border-radius:8px;transition:opacity .2s}
+.fe{background:#E1DCF5;color:#21136B}
+.be{background:var(--ink);color:var(--bg)}
+.hu{background:#FFE0D8;color:#5C1709}
+.jc.dim,.jh.dim{opacity:.28}
+.jc.on{outline:2px solid var(--red)}
+.jkey{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:13.5px;color:var(--soft)}
+.jkey i.fe{background:#E1DCF5}.jkey i.hu{background:#FFE0D8}.jkey i.be{background:var(--ink)}
+.jkey i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.pipe{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.pst{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);padding:14px 22px 14px 18px;display:grid;gap:4px;align-content:start;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);min-height:96px}
+.pst:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+.pst b{font:600 15px Poppins,sans-serif}
+.pst span{font-size:12.5px;color:var(--soft);line-height:1.35}
+.pst.on{background:var(--ink)}
+.pst.on b,.pst.on span{color:var(--bg)}
+.pst:focus-visible{outline:2px solid var(--red)}
+.sideout{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:12px;padding:12px;border:1.5px dashed var(--line);border-radius:6px}
+.sideout .lbl{flex-basis:100%}
+.so{background:var(--card);border-radius:8px;padding:8px 12px;display:grid;font-size:13px;flex:1 1 150px;border-left:3px solid var(--ink)}
+.so span{color:var(--soft)}
+.so.stop{border-left-color:var(--red)}
+.lbl{font-size:12.5px;color:var(--soft);display:block}
+.pdet{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.8fr);gap:16px;margin-top:14px;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:18px}
+.pdet ul{grid-column:1/-1;margin:0;padding-left:20px;display:grid;gap:6px}
+.ai .q{grid-template-columns:22px 8.5em minmax(0,1fr)}
+@media(max-width:900px){.pipe{grid-template-columns:repeat(4,minmax(0,1fr))}.pdet{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pipe{grid-template-columns:minmax(0,1fr)}.pst,.pst:first-child{clip-path:none;border-radius:8px;min-height:0}.ai .q{grid-template-columns:22px minmax(0,1fr)}.ai .q .chip{grid-column:2}}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.door{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:16px;display:grid;gap:4px}
+.door b{font:700 20px Poppins,sans-serif}
+.door p{font-size:14.5px;color:var(--soft)}
+.door.hot{border:2px solid var(--red);background:var(--redt)}
+.door.hot p{color:var(--ink)}
+.itbl{display:grid;gap:6px}
+.ir{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.2fr);gap:12px;align-items:center;background:var(--card);border-radius:8px;padding:10px 12px;font-size:14px}
+.ir.ih{background:transparent;font-size:12.5px;color:var(--soft);padding-block:2px}
+.ir .nt{color:var(--soft)}
+@media(max-width:700px){.doors{grid-template-columns:minmax(0,1fr)}.ir{grid-template-columns:4.5em minmax(0,1fr)}.ir>span:nth-child(3),.ir>span:nth-child(4){grid-column:2}.ir.ih{display:none}}
+.v1v2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vb{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:18px}
+.vb ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.vb.hot{border:2px dashed #432EAD}
+@media(max-width:700px){.v1v2{grid-template-columns:minmax(0,1fr)}}
+.hero{background:var(--purple);--bg:#432EAD;--ink:#FFFFFF;--soft:#E2DDF6;--line:rgba(255,255,255,.45);--rule:rgba(255,255,255,.22);--panel:rgba(255,255,255,.09);color:#fff}
+.hero h1{font-size:clamp(32px,4.6vw,54px);max-width:24ch}
+.hero .readout{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.25)}
+.hero .readout div{background:#3A27A0}
+.hero .tool.r{background:var(--red);border-color:var(--red);color:#fff}
+.hero .key i.r{background:var(--red);border-color:var(--red)}
+.hero .dot{background:var(--purple)}
+.lightcard{--bg:#EFEADC;--ink:#161519;--soft:#57545F;--line:#AFA893;--card:#FAF7EF;--rule:#D6CFBB;color:#161519;background:#EFEADC;border-radius:6px;padding:16px}
+.brand{font:700 19px/1 Poppins,sans-serif;letter-spacing:-.03em;margin-right:18px;align-self:center;white-space:nowrap;color:var(--ink)}
+.brand i{font-style:normal;color:var(--red)}
+@media(max-width:900px){.route{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}.route::before,.token{display:none}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr);gap:0;border-left:6px solid var(--ink);margin-left:22px}.st{grid-template-columns:50px minmax(0,1fr);column-gap:14px;padding:0 0 22px 0;margin-left:-28px}.st .dot{grid-row:span 3}.st h3{margin-top:10px}.row{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.token{animation:none}}
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="Sections"><span class="brand">market better<i>.</i></span><a href="#dima" id="t-dima">Dima's system</a><a href="#leadey" id="t-leadey">Leadey</a><a href="#plan" id="t-plan">V1 proposal</a></nav>
+<main id="v-dima">
+
+<section class="band hero">
+<div class="wrap">
+<h1>Dima's system: every lead passes through 8 stations, from search to the client dashboard</h1>
+<p class="lead">What Anfloy (Dima's company) built and runs for Market Better and its 5 clients: Arena, TAC, Utopia, LYTIQS and Statarius. In red: what lives on Anfloy's infrastructure and must move to Market Better's accounts.</p>
+<div class="readout" id="readout"></div>
+<div class="route" id="route"><span class="token" aria-hidden="true"></span></div>
+<div class="key"><span><i></i>Market Better account</span><span><i class="r"></i>Lives on Anfloy, must be transferred</span></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="sec-head">
+<h2>Under the hood: Instantly sends, a bot reads the replies, and the dashboard pulls it all together</h2>
+<p>How the technical pieces connect. Arrows show which way the data flows.</p>
+</div>
+<figure>
+<div class="scroll">
+<svg class="arch" viewBox="0 0 1100 480" role="img" aria-label="Architecture of Dima's system: data, verification, sending, replies and dashboard">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker></defs>
+<g font-size="12" fill="var(--soft)" font-weight="600">
+<text x="20" y="30">1 · Data</text><text x="240" y="30">2 · Storage and verification</text><text x="460" y="30">3 · Sending</text><text x="680" y="30">4 · Replies</text><text x="900" y="30">5 · Client</text>
+</g>
+<g fill="none" stroke="var(--line)" stroke-width="1.5">
+<path d="M200 118H237" marker-end="url(#ar)"/>
+<path d="M200 238H220V160H237" marker-end="url(#ar)"/>
+<path d="M330 176V227" marker-end="url(#ar)"/>
+<path d="M420 268H440V140H457" marker-end="url(#ar)"/>
+<path d="M440 268H457" marker-end="url(#ar)"/>
+<path d="M640 118H677" marker-end="url(#ar)"/>
+<path d="M640 268H660V140H677" marker-end="url(#ar)"/>
+<path d="M770 156V197" marker-end="url(#ar)"/>
+<path d="M770 276V317" marker-end="url(#ar)"/>
+<path d="M550 80V56H990V77" marker-end="url(#ar)"/>
+<path d="M860 360H880V160H897" marker-end="url(#ar)"/>
+<path d="M990 230V179" marker-end="url(#ar)"/>
+<path d="M900 400H863" marker-end="url(#ar)"/>
+<path d="M640 398H677" marker-end="url(#ar)"/>
+</g>
+<g font-size="11.5" fill="var(--soft)">
+<text x="770" y="48" text-anchor="middle">Instantly API, every 15 min</text>
+<text x="338" y="206">verifies</text>
+<text x="778" y="182">positives</text>
+<text x="778" y="302">a person replies</text>
+<text x="998" y="210">client settings</text>
+</g>
+<g id="boxes"></g>
+<g font-size="12.5" fill="var(--soft)">
+<rect x="20" y="448" width="14" height="14" rx="3" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="42" y="459">Market Better account</text>
+<rect x="230" y="448" width="14" height="14" rx="3" fill="var(--redt)" stroke="var(--red)" stroke-width="1.5"/><text x="252" y="459">Lives on Anfloy</text>
+</g>
+</svg>
+</div>
+<figcaption>The reply portal also feeds replies and bookings into the dashboard. Calendly bookings are entered by hand today; connecting each client's Calendly would make them automatic. Claude (on Anfloy's API key) writes the reply drafts and the pre-call briefs.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band panel">
+<div class="wrap two">
+<div>
+<div class="sec-head">
+<h2>289 warmed mailboxes across two providers</h2>
+<p>All of them connect to Instantly to send. InboxKit's 115 mailboxes and their 40 domains are registered to Anfloy.</p>
+</div>
+<div class="bar" id="bar"></div>
+<div class="rows" id="rows"></div>
+<p class="note">Instantly DFY + Cheap Inboxes: 170 mailboxes on 54 domains, inside Market Better's account. Plus 4 new SDR mailboxes.</p>
+</div>
+<div>
+<div class="sec-head">
+<h2>What the client sees</h2>
+<p>A private link to their own numbers, checked weekly. They never see another client's data.</p>
+</div>
+<div class="dash" aria-label="Outline of the client dashboard">
+<h3>Client dashboard</h3>
+<div class="m"><div><b></b>Emails sent</div><div><b></b>People reached</div><div><b></b>Replies</div><div><b></b>Positive replies</div><div><b></b>Calls booked</div></div>
+<p style="font-size:14px;color:var(--soft)">Below that: each person by name, what they said and when. Next.js on Vercel, rebuilt every day at 08:00 UTC.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="sec-head">
+<h2>Who owns what, and what happens to it on Leadey</h2>
+<p>From Dima's inventory and the V1 proposal. Anything marked Anfloy needs ownership, 2FA and billing transferred.</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Tool</th><th>What it does</th><th>Owner today</th><th>On Leadey</th></tr></thead>
+<tbody id="own"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band panel">
+<div class="wrap">
+<div class="sec-head">
+<h2>11 apps on Vercel: 4 for operations, 7 pages for prospects</h2>
+<p>All of them move to Market Better's Vercel account with the same links, so clients notice nothing.</p>
+</div>
+<div class="apps" id="apps"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<div class="sec-head">
+<h2>The company brain: all of Market Better in one repository Claude can read</h2>
+<p>A GitHub repo, currently private on Anfloy's account. Open it in Claude Code, which reads the CLAUDE.md files and knows how every client is run.</p>
+</div>
+<div class="tree" id="tree"></div>
+</div>
+<div>
+<div class="sec-head">
+<h2>How to use it</h2>
+</div>
+<div class="steps">
+<div><p><b>Open it in Claude.</b> Clone the repo and open it in Claude Code.</p></div>
+<div><p><b>Ask for the work.</b> "Write a cold-call script for Utopia", "Build a list of 500 TAC prospects", "Draft this week's report for Arena".</p></div>
+<div><p><b>Claude follows the rules.</b> Copy rules, client do's and don'ts, and nothing is sent without a person approving it.</p></div>
+<div><p><b>Keep it current.</b> When a decision changes, update the file; the next session starts from it.</p></div>
+</div>
+<div class="sec-head" style="margin-top:36px">
+<h2>The data Market Better receives</h2>
+<p>Counts as of October 28, 2026.</p>
+</div>
+<div class="scroll">
+<table>
+<thead><tr><th>File</th><th>Contents</th><th style="text-align:right">Size</th></tr></thead>
+<tbody id="data"></tbody>
+</table>
+</div>
+<p class="note">Anfloy keeps its own pipeline, paid enrichment sources and AI keys.</p>
+</div>
+</div>
+</section>
+
+<section class="band panel" id="dima-qs">
+<div class="wrap">
+<div class="sec-head">
+<h2>Questions for the handoff call with Dima</h2>
+<p>Open questions to raise with Dima on the handoff call.</p>
+</div>
+<div class="ctrl"><button class="open" id="dq-copy">Copy all questions</button><span class="note" id="dq-msg" style="margin:0;align-self:center"></span></div>
+<div class="dqg" id="dq"></div>
+</div>
+</section>
+<footer class="band foot">
+<div class="wrap">Sources: Dima's "Market Better handoff" sheet (Apps and accounts, How it works, Company brain and Data tabs) and the November 19, 2026 handoff call. The "On Leadey" column comes from the V1 proposal and is pending Mike's approval.</div>
+</footer>
+</main>
+<main id="v-leadey" hidden>
+<section class="band hero">
+<div class="wrap">
+<h1>Leadey: one system that finds the buyer, works every channel and reports what worked</h1>
+<p class="lead">Leadey is Market Better's new CRM and outbound platform, and the team behind it (Octogle) also runs our SDRs. It replaces Instantly, InboxKit, GoHighLevel and most of what Dima built. Below: how it works, what it replaces, the SDR workflow we are building in it, and how we build on its API.</p>
+<div class="readout" id="readout2"></div>
+<div class="route" id="route2"><span class="token" aria-hidden="true"></span></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="sec-head">
+<h2>Every piece of Dima's stack has a Leadey equivalent</h2>
+<p>What each old tool did, and the part of Leadey that does it now. Leadey keeps everything on one lead record, so the glue code between tools (bot, portal, syncs) is no longer needed.</p>
+</div>
+<div class="map" id="map"></div>
+</div>
+</section>
+
+<section class="band panel">
+<div class="wrap">
+<div class="sec-head">
+<h2>A campaign decides who; a workflow decides what happens</h2>
+<p>The key idea in Leadey. A campaign is an audience, not a sequence: a live filter plus any leads pinned to it. Automation lives in workflows, which can watch several campaigns.</p>
+</div>
+<div class="three">
+<div class="box"><h3>Campaign: the audience</h3><ul><li>Live filter: leads that match join, leads that stop matching leave</li><li>Pinned leads stay in until removed</li><li>Status: draft, active, paused, completed</li><li>Optional inbound webhook to push leads in from forms</li></ul></div>
+<div class="box"><h3>Workflow: the automation</h3><ul><li><b>Triggers:</b> joins a campaign, status changes, meeting booked or missed, opportunity moves, matches a Smart View, a date arrives</li><li><b>Steps:</b> email, LinkedIn, call task, SMS, WhatsApp, wait, condition, update</li></ul></div>
+<div class="box warn"><h3>Safety rails, set before going live</h3><ul><li><b>Review before enrolment:</b> anyone who went through the workflow before is held for approval</li><li><b>Sending limits:</b> daily cap per mailbox, sending window, gradual warm-up</li><li><b>Exit conditions:</b> stop on reply, booking or opportunity</li><li><b>Suppression:</b> opt-outs and bounces blocked on every send</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="sec-head">
+<h2>The SDR workflow we are building: email finds warm replies, SDRs turn them into meetings</h2>
+<p>Agreed with Dan and Connor on the Dec 1 call. One template for all Market Better clients, then customized per client. Draft until Dan's top-level workflow doc arrives.</p>
+</div>
+<div class="seq">
+<h3>Evergreen sequence: 7 to 10 touches over email, LinkedIn, SMS and phone</h3>
+<p>Runs continuously against at least 50% of each client's addressable market. Email volume is matched to SDR call capacity, so prospects are emailed before they are called.</p>
+</div>
+<div class="branches" id="branches"></div>
+<div class="three" style="margin-top:28px">
+<div class="box"><h3>Small market? Three personas per company</h3><p style="font-size:14.5px">For TAC and Arena: bottom-up (a way in to the decision-maker), top-down (C-suite) and the direct ICP title. Roughly triples reachable contacts in the same market.</p></div>
+<div class="box"><h3>Buy mobiles only for warm leads</h3><p style="font-size:14.5px">Enrich emails for the whole list; enrich mobiles only after a positive reply. In Leadey a mobile costs 33 credits against 3 for an email, and you pay only when one is found.</p></div>
+<div class="box"><h3>SDRs call with context</h3><p style="font-size:14.5px">Before and during each call, reps use the lead profile: prior emails, LinkedIn touches, website visits. If it's the wrong person, they search Leadey for the right contact.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band panel">
+<div class="wrap">
+<div class="sec-head">
+<h2>Building on Leadey: REST API for the dashboard, webhooks for real time, MCP for Claude</h2>
+<p>From the Leadey API docs. This is how the client dashboard and the Claude second brain connect to Leadey.</p>
+</div>
+<div class="three">
+<div class="box"><h3>REST API</h3><ul><li>Base URL <span class="mono">backend.leadey.ai/v1</span></li><li>Bearer API key in <span class="mono">LEADEY_API_KEY</span>; read-only or read and write, chosen at creation</li><li>Leads, contacts, companies, campaigns, meetings, calls, opportunities, tasks</li><li>Metrics: <span class="mono">/metrics/summary</span>, meetings and sit rate, calls, campaigns, pipeline; 62-day max window, pass a timezone</li><li>No rate limit enforced today; build for 429 anyway</li></ul></div>
+<div class="box"><h3>Outbound webhooks</h3><ul><li>Set in Settings → Webhooks or by API</li><li>22 events, including <span class="mono">lead.status_changed</span>, <span class="mono">meeting.booked</span>, <span class="mono">message.received</span>, <span class="mono">call.recording_ready</span></li><li>Signed with HMAC-SHA256; verify on the raw body</li><li>At-least-once, 10s timeout, 6 retries over about 9 hours, 10 days of history</li></ul></div>
+<div class="box"><h3>MCP server (Claude)</h3><ul><li>Endpoint <span class="mono">backend.leadey.ai/mcp</span></li><li>Signs in as a person, with that person's permissions</li><li>Search leads and timelines, write whole workflows, manage templates, pull reports</li><li style="color:var(--red);font-weight:600">Careful: adding leads to a campaign starts real outreach</li></ul></div>
+</div>
+<h3 style="margin-top:32px">Meeting booked → client dashboard</h3>
+<div class="flow"><span>SDR books a meeting</span><i>→</i><span>Leadey fires meeting.booked</span><i>→</i><span>Our Vercel endpoint verifies the signature</span><i>→</i><span>Pull lead + timeline from API</span><i>→</i><span>Store in Supabase</span><i>→</i><span>Client sees it on their dashboard</span></div>
+<p class="note">Meetings from Calendly, Leadey and Google or Outlook calendars are merged and deduplicated, and every one is tied to a lead. That replaces the manual booking entry in Dima's dashboard.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<div class="sec-head">
+<h2>Credits pay only for data Leadey buys; searching, sending and calling are included</h2>
+<p>Charged per result returned, never per attempt. Fields a lead already has are skipped.</p>
+</div>
+<div class="rows" id="credits"></div>
+<p class="note">On the Dec 1 call, finding the right contact for a "wrong person" was quoted at 30 credits; the docs list contact discovery at 15 per new contact. Worth confirming with Sheraaz.</p>
+</div>
+<div>
+<div class="sec-head">
+<h2>Where things live in Leadey</h2>
+</div>
+<table>
+<thead><tr><th>Task</th><th>Where</th></tr></thead>
+<tbody id="where"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band panel">
+<div class="wrap two">
+<div>
+<div class="sec-head">
+<h2>The Leadey / Octogle team</h2>
+</div>
+<div class="people" id="people"></div>
+</div>
+<div>
+<div class="sec-head">
+<h2>Open items before Leadey runs at full volume</h2>
+<p>From the Dec 1 calls and the Leadey PM sheet.</p>
+</div>
+<div class="todo" id="todo"></div>
+</div>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap">Sources: <a href="https://api.leadey.ai/">Leadey documentation</a> (workflows, campaigns, outbound webhooks, MCP server, metrics, credits, deliverability, inbox, Power Dialer, authentication, rate limits), read Dec 2, 2026; Dec 1, 2026 calls with Dan Bell and Connor Berwick and the internal V1 call; WorkChat threads with Leadey; Leadey PM sheet. Plans and branches are drafts pending Dan's workflow doc and Mike's approval.</div>
+</footer>
+</main>
+
+<main id="v-plan" hidden>
+<section class="band hero">
+<div class="wrap">
+<h1>Reporting V1: one app, two views, fed by Leadey</h1>
+<p class="lead">V1 covers the fundamentals only: keep the screens of Dima's Command Center that clients already know, replace everything underneath with Leadey as the only data source, and connect Claude to Leadey for reports and questions. Intent signals and the full funnel come in V2, once V1 is in daily use.</p>
+<div class="readout" id="pr-read"></div>
+<figure style="margin-top:28px" class="lightcard">
+<div class="scroll">
+<svg class="pflow" viewBox="0 0 1000 300" role="img" aria-label="Data flows from Leadey through a sync and a webhook into one database, which feeds the internal view and the client pages">
+<defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker></defs>
+<g fill="none" stroke="var(--line)" stroke-width="2">
+<path id="p1" d="M190 95H262" marker-end="url(#pa)"/>
+<path id="p2" d="M190 205H262" marker-end="url(#pa)"/>
+<path id="p3" d="M450 95H522" marker-end="url(#pa)"/>
+<path id="p4" d="M450 205H522" marker-end="url(#pa)"/>
+<path id="p5" d="M710 95H782" marker-end="url(#pa)"/>
+<path id="p6" d="M710 205H782" marker-end="url(#pa)"/>
+</g>
+<g class="pk">
+<circle r="6" fill="var(--red)"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+<circle r="6" fill="var(--red)"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+<circle r="6" fill="var(--red)"><animateMotion dur="2.4s" begin=".4s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+<circle r="6" fill="var(--red)"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+<circle r="6" fill="var(--red)"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+<circle r="6" fill="var(--red)"><animateMotion dur="2.4s" begin="2s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+</g>
+<g>
+<rect x="20" y="40" width="170" height="220" rx="12" fill="var(--ink)"/>
+<text x="40" y="78" font-size="22" font-weight="700" fill="var(--bg)" font-family="Poppins,sans-serif">Leadey</text>
+<text x="40" y="104" font-size="14" fill="var(--bg)" opacity=".8">Source of truth</text>
+<text x="40" y="150" font-size="14" fill="var(--bg)">REST API</text>
+<text x="40" y="176" font-size="14" fill="var(--bg)">Webhooks</text>
+<text x="40" y="202" font-size="14" fill="var(--bg)">MCP server</text>
+<rect x="265" y="55" width="185" height="80" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="282" y="88" font-size="16" font-weight="600" fill="var(--ink)">Scheduled sync</text>
+<text x="282" y="112" font-size="13" fill="var(--soft)">metrics, campaigns, meetings</text>
+<rect x="265" y="165" width="185" height="80" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="282" y="198" font-size="16" font-weight="600" fill="var(--ink)">Webhook endpoint</text>
+<text x="282" y="222" font-size="13" fill="var(--soft)">meeting booked, status</text>
+<rect x="525" y="40" width="185" height="220" rx="12" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+<text x="545" y="78" font-size="20" font-weight="700" fill="var(--ink)" font-family="Poppins,sans-serif">Supabase</text>
+<text x="545" y="110" font-size="13" fill="var(--soft)">Client settings + tags</text>
+<text x="545" y="136" font-size="13" fill="var(--soft)">Metric snapshots</text>
+<text x="545" y="162" font-size="13" fill="var(--soft)">Booked meetings</text>
+<text x="545" y="188" font-size="13" fill="var(--soft)">Dima's history</text>
+<text x="545" y="232" font-size="12" fill="var(--soft)">one database</text>
+<rect x="785" y="55" width="195" height="80" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="802" y="88" font-size="16" font-weight="600" fill="var(--ink)">Internal view</text>
+<text x="802" y="112" font-size="13" fill="var(--soft)">Market Better team</text>
+<rect x="785" y="165" width="195" height="80" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="802" y="198" font-size="16" font-weight="600" fill="var(--ink)">Client pages</text>
+<text x="802" y="222" font-size="13" fill="var(--soft)">private link per client</text>
+</g>
+</svg>
+</div>
+<figcaption>Leadey feeds one database; the dashboard only reads from it, so Leadey is never touched. Claude talks to Leadey directly over MCP.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="sec-head">
+<h2>Customer journey: what each side sees and what happens behind it</h2>
+<p>One lead, from first search to the client's weekly report. Each row is one side of the system; front end at the top and bottom, backend in the middle. Click a stage to focus it.</p>
+</div>
+<div class="seg" role="group" aria-label="Stage" id="js-stage" style="margin-bottom:14px"></div>
+<div class="scroll"><div class="jgrid" id="jgrid"></div></div>
+<div class="jkey"><span><i class="fe"></i>Front end: what people see</span><span><i class="be"></i>Backend: systems working out of sight</span><span><i class="hu"></i>People doing the work</span></div>
+</div>
+</section>
+
+<section class="band panel">
+<div class="wrap">
+<div class="sec-head">
+<h2>Lead pipeline in Leadey: seven stages, and who does what at each</h2>
+<p>The statuses every client's leads move through. Click a stage for its action items. Side outcomes branch off after a reply or a call. Status names to be agreed with Dan.</p>
+</div>
+<div class="pipe" id="pipe"></div>
+<div class="sideout" id="sideout"></div>
+<div class="pdet" id="pdet"></div>
+<div class="sec-head" style="margin-top:36px">
+<h3 style="font-size:22px">Setup action items to get the pipeline running</h3>
+<p>Tick as they are done (saved in this browser only).</p>
+</div>
+<div class="qs ai" id="ai"></div>
+</div>
+</section>
+<section class="band">
+<div class="wrap">
+<div class="sec-head">
+<h2>Try it: the two views, and where every number comes from</h2>
+<p>Click any number to see its Leadey source. Switch views, change the date range, or open a client from the internal view. Sample numbers for illustration only.</p>
+</div>
+<div class="ctrl">
+<div class="seg" role="group" aria-label="View"><button id="vw-int" aria-pressed="true">Internal view</button><button id="vw-cli" aria-pressed="false">Client page</button></div>
+<div class="seg" role="group" aria-label="Client" id="cli-pick"></div>
+<div class="seg" role="group" aria-label="Date range" id="rng"></div>
+</div>
+<div class="mock-wrap">
+<div class="mock" id="mock"></div>
+<aside class="src" id="src" aria-live="polite"><b>Where it comes from</b><p>Click a number in the dashboard.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="band panel">
+<div class="wrap">
+<div class="sec-head">
+<h2>From Dima's system: keep the screens, replace the plumbing</h2>
+<p>Filter by decision.</p>
+</div>
+<div class="seg" role="group" aria-label="Filter" id="flt" style="margin-bottom:18px"></div>
+<div class="apps" id="dk"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<div class="sec-head">
+<h2>Claude on Leadey: three jobs, no custom agent</h2>
+<p>The company Claude account (admin@marketbetter.io) connected to Leadey's MCP server and Dima's company brain.</p>
+</div>
+<div class="steps">
+<div><p><b>Weekly client report.</b> Starts from Connor's Arena prompt; Claude pulls the week from Leadey and writes it in the client's branding. Replaces the interim PDFs.</p></div>
+<div><p><b>Questions about any client.</b> "How did TAC do this week?", "Who booked and when?", "Which campaign gets replies?", from live data.</p></div>
+<div><p><b>Pre-call brief.</b> Before a booked meeting, a summary of the lead's emails, calls and LinkedIn touches for the closer.</p></div>
+</div>
+<p class="note" style="color:var(--red);font-weight:600">Claude never adds leads to campaigns: in Leadey that starts real outreach.</p>
+</div>
+<div>
+<div class="sec-head">
+<h2>Six rules that keep it simple</h2>
+</div>
+<div class="rules" id="rules"></div>
+</div>
+</div>
+</section>
+
+<section class="band panel">
+<div class="wrap">
+<div class="sec-head">
+<h2>Client pages live Dec 19, switch over Dec 29</h2>
+<p>Proposed dates. Click a phase for details. The red line is today.</p>
+</div>
+<div class="gantt" id="gantt"></div>
+<div class="box" id="gdet" style="margin-top:16px"></div>
+</div>
+</section>
+
+<section class="band panel v2">
+<div class="wrap">
+<div class="sec-head">
+<span class="chip f-adapt" style="width:max-content">Next version · V2</span>
+<h2>V1 covers the fundamentals. V2 adds intent: leads that show they are already buying</h2>
+<p>Intent-based outreach is where Mike wants to go. V1 lays the ground for it (one pipeline, clean data, a dashboard clients trust); once that is in daily use, V2 opens a second way in for leads that show a buying signal. This is what we plan to include, not a commitment for V1.</p>
+</div>
+<div class="v1v2">
+<div class="vb"><span class="lbl">V1 · fundamentals</span><ul><li>One lead pipeline in Leadey for every client</li><li>Cold lists into one evergreen sequence; SDRs call warm replies</li><li>Unified internal dashboard and one page per client</li><li>Booked meetings with full context on the client's page</li><li>Claude on Leadey for reports, questions and briefs</li></ul></div>
+<div class="vb hot"><span class="lbl">V2 · what we plan to add</span><ul><li>Intent signals as a second, priority way in</li><li>Intent call scripts alongside the cold ones</li><li>Intent vs cold on the dashboard: which brings more meetings</li><li>Slack alerts for positive replies and bookings</li><li>Full funnel, Throughline-style: content through to revenue</li></ul></div>
+</div>
+<div class="doors" style="margin-top:28px">
+<div class="door"><span class="lbl">Way in 1</span><b>Cold list</b><p>Built from the ICP by Malik. Enters the evergreen sequence; SDRs call when someone replies.</p></div>
+<div class="door hot"><span class="lbl">Way in 2 · priority</span><b>Intent signal</b><p>A lead that has shown it is buying. Skips the wait: straight to the SDR call queue with the intent script, tagged with its signal.</p></div>
+</div>
+<div class="sec-head" style="margin:28px 0 10px"><h3 style="font-size:19px">Intent signals we plan to add, from simplest to most work</h3></div>
+<div class="itbl" id="itbl"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<div class="sec-head">
+<h2>Open questions before building</h2>
+<p>Tick them off as they are answered (saved in this browser only).</p>
+</div>
+<div class="qs" id="qs"></div>
+</div>
+<div>
+<div class="sec-head">
+<h2>Roadmap after V1</h2>
+</div>
+<div class="later" id="later"></div>
+</div>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap">Draft proposal for Mike, Dec 2, 2026. Based on Dima's Command Center and Throughline, the Leadey API docs, and the Dec 1 calls. Dashboard numbers on this tab are samples.</div>
+</footer>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+$('pr-read').innerHTML = [['2','views: internal and per client'],['1','database'],['0','client logins'],['Dec 19','client pages live'],['Dec 29','switch from Dima\'s']].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+
+const SRC = {
+ sent:['Emails sent','Leadey campaign data. To confirm with Leadey: per-campaign sent counts, since there is no sent-message webhook.'],
+ reached:['People reached','Unique leads contacted per campaign. To confirm with Leadey.'],
+ replies:['Replies','Campaign reply counts: GET /v1/campaigns/{id}.'],
+ intent:['Intent leads','Leads tagged with an intent source in Leadey: hiring signal, buying intent, lead magnet or form.'],
+ positive:['Positive replies','Leads in the status we agree means "positive", the same name for every client.'],
+ booked:['Meetings booked','Meetings API: Calendly, Leadey and Google/Outlook bookings merged, de-duplicated and tied to a lead.'],
+ held:['Held and sit rate','Meeting metrics: sit rate = attended / (attended + no-show). Unmarked meetings are left out.'],
+ calls:['Calls','Call metrics: dials, connects and talk time, grouped by rep (internal) or as totals (client).'],
+ steps:['Where we are','Our own settings table in Supabase, updated by hand. Replaces Dima\'s Operating Hub sheet.'],
+ weekly:['Weekly charts','Snapshots from the scheduled sync, plus Dima\'s history since August loaded once.'],
+ list:['Booked meetings list','The meeting.booked webhook, then the lead and its timeline from the API.'],
+ status:['Sending status','Campaign status in Leadey: active, paused, draft or completed.']
+};
+const C = [
+ {k:'arena',n:'Arena Strategic AI',i:'AR',st:'Sending',sent:4200,reached:1500,replies:18,positive:6,booked:2,held:1,dials:620,conn:48,steps:10,of:11},
+ {k:'tac',n:'TAC Benefits Group',i:'TA',st:'Sending',sent:3800,reached:1300,replies:22,positive:5,booked:2,held:2,dials:540,conn:41,steps:10,of:11},
+ {k:'statarius',n:'Statarius',i:'ST',st:'Warming up',sent:0,reached:0,replies:0,positive:0,booked:1,held:0,dials:300,conn:22,steps:6,of:11}
+];
+const R = [['7d','7 days',.25],['30d','30 days',1],['90d','90 days',2.6]];
+const STEPS = ['Onboarding form and access','Target market and offer','Strategy approved','Sending domains set up','Mailbox warm-up','Current clients excluded','Prospect list built','Email copy approved','LinkedIn launched','Campaigns launched','Reply handling'];
+let view = 'int', cur = 'arena', rng = '30d';
+const f = () => R.find(r => r[0] === rng)[2];
+const n = v => Math.round(v * f()).toLocaleString('en-US');
+const pct = (a,b) => b ? Math.round(a / b * 100) + '%' : '–';
+const m = (key, val, label, sub) => `<button class="kpi" data-s="${key}"><b>${val}</b><span>${label}</span>${sub ? `<i>${sub}</i>` : ''}</button>`;
+
+const drawInt = () => `<div class="mh"><h3>All clients</h3><span>Internal view · do not share</span></div><div class="cards">${C.map(c => `<div class="cc"><div class="ch"><span class="av">${c.i}</span><b>${c.n}</b><button class="pill ${c.sent ? 'on' : ''}" data-s="status">${c.st}</button></div><div class="k4">${m('sent',n(c.sent),'Emails sent')}${m('replies',n(c.replies),'Replies')}${m('positive',n(c.positive),'Positive')}${m('booked',n(c.booked),'Booked')}</div><div class="k4">${m('calls',n(c.dials),'Dials')}${m('calls',n(c.conn),'Connects')}${m('held',n(c.held),'Held')}${m('held',pct(c.held,c.booked),'Sit rate')}</div><button class="prog" data-s="steps"><span style="width:${c.steps/c.of*100}%"></span></button><small>${c.steps} of ${c.of} onboarding steps</small><div class="row2"><button class="open" data-open="${c.k}">Open</button><button class="ghost">Copy client link</button></div></div>`).join('')}</div>`;
+
+const weeks = (c, seed) => Array.from({length:8}, (_, i) => Math.round((c.sent ? c.sent / 4 : c.dials / 4) * (0.55 + ((i * 37 + seed) % 10) / 14)));
+const drawCli = () => {
+ const c = C.find(x => x.k === cur), w = weeks(c, 3), mx = Math.max(...w, 1);
+ const lab = ['Oct 13','Oct 20','Oct 27','Nov 3','Nov 10','Nov 17','Nov 24','Dec 1'];
+ return `<div class="mh"><h3><span class="av">${c.i}</span> ${c.n}</h3><span>Outbound · what the client sees</span></div>
+ <div class="kstrip">${m('sent',n(c.sent),'Emails sent')}${m('reached',n(c.reached),'People reached')}${m('replies',n(c.replies),'Replies',pct(c.replies,c.reached)+' of reached')}${m('positive',n(c.positive),'Positive replies',pct(c.positive,c.replies)+' of replies')}${m('booked',n(c.booked),'Meetings booked')}${m('held',pct(c.held,c.booked),'Sit rate')}${m('calls',n(c.dials),'Calls made')}</div>
+ <div class="cgrid"><button class="pane" data-s="steps"><b>Where we are · ${c.steps} of ${c.of}</b><ul>${STEPS.map((s,i) => `<li class="${i < c.steps ? 'd' : i === c.steps ? 'p' : ''}">${s}</li>`).join('')}</ul></button>
+ <button class="pane" data-s="weekly"><b>${c.sent ? 'Emails sent' : 'Calls made'} by week</b><div class="bars">${w.map((v,i) => `<div><span style="height:${v/mx*100}%"></span><em>${lab[i].split(' ')[1]}</em></div>`).join('')}</div></button>
+ <button class="pane" data-s="list"><b>Booked meetings</b>${Array.from({length:Math.max(1,Math.min(3,Math.round(c.booked*f())))}, (_, i) => `<div class="mt"><strong>${['VP Operations','Owner','HR Director'][i]}, sample company</strong><span>${['Dec 4, 10:00 ET','Dec 9, 14:30 ET','Dec 11, 13:30 ET'][i]} · booked by SDR · full timeline attached</span></div>`).join('')}</button></div>`;
+};
+const draw = () => {
+ $('mock').innerHTML = view === 'int' ? drawInt() : drawCli();
+ $('vw-int').setAttribute('aria-pressed', view === 'int'); $('vw-cli').setAttribute('aria-pressed', view === 'cli');
+ $('cli-pick').style.display = view === 'cli' ? 'flex' : 'none';
+ $('cli-pick').innerHTML = C.map(c => `<button data-c="${c.k}" aria-pressed="${c.k === cur}">${c.n.split(' ')[0]}</button>`).join('');
+ $('rng').innerHTML = R.map(r => `<button data-r="${r[0]}" aria-pressed="${r[0] === rng}">${r[1]}</button>`).join('');
+};
+const showSrc = k => { const s = SRC[k]; if (!s) return; $('src').innerHTML = `<b>${s[0]}</b><p>${s[1]}</p>`; $('src').classList.remove('flash'); void $('src').offsetWidth; $('src').classList.add('flash'); };
+$('vw-int').onclick = () => { view = 'int'; draw(); };
+$('vw-cli').onclick = () => { view = 'cli'; draw(); };
+$('cli-pick').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { cur = b.dataset.c; draw(); } };
+$('rng').onclick = e => { const b = e.target.closest('[data-r]'); if (b) { rng = b.dataset.r; draw(); } };
+$('mock').onclick = e => { const o = e.target.closest('[data-open]'); if (o) { cur = o.dataset.open; view = 'cli'; draw(); return; } const s = e.target.closest('[data-s]'); if (s) showSrc(s.dataset.s); };
+draw();
+
+const JS = ['Find','Contact','Reply','Call','Book','Meet','Report'];
+const JL = [
+ ['Lead','fe',['Doesn\'t know us yet','Gets emails and a LinkedIn request','Replies by email, LinkedIn or SMS','Gets a call from an SDR who knows the history','Picks a time and gets the invite','Meets the client\'s closer','Becomes a client, or stays in nurture']],
+ ['SDRs and Market Better team','hu',['Malik builds the list from each client\'s ICP','Team approves copy; email volume matched to SDR capacity','SDR reads the reply in the Leadey inbox','SDR calls with full context and logs the outcome','SDR books on the client\'s calendar; Claude writes the pre-call brief','Team marks the meeting attended or no-show','Mike reviews the week with Claude\'s report']],
+ ['Leadey','be',['Search, signals, email enrichment; checks suppression','Workflow sends email, LinkedIn and SMS','Matches the reply to the lead and stops the workflow','Power Dialer queue, recording and transcript','Merges Calendly and calendar bookings; fires meeting.booked','Stores attendance and sit rate','Metrics API serves every number']],
+ ['Our system (sync + Supabase)','be',['Client tags map each campaign to its client','Scheduled sync pulls campaign numbers','Sync pulls replies and positive replies','Sync pulls call metrics','Webhook saves the meeting and lead timeline','Sync pulls held and no-show','Builds the internal view and client pages']],
+ ['Client','fe',['Approves ICP and offer at onboarding','Sees emails sent on their page','Sees replies and who said what','Sees calls made','Sees the booked meeting with full context','Takes the meeting','Checks their private link and gets the weekly report']]
+];
+let js = -1;
+const drawJ = () => {
+ $('js-stage').innerHTML = `<button data-j="-1" aria-pressed="${js === -1}">All stages</button>` + JS.map((s,i) => `<button data-j="${i}" aria-pressed="${js === i}">${i+1}. ${s}</button>`).join('');
+ $('jgrid').innerHTML = `<div class="jh"></div>` + JS.map((s,i) => `<div class="jh ${js === i ? 'on' : js >= 0 ? 'dim' : ''}">${i+1}. ${s}</div>`).join('') + JL.map(([n,c,cells]) => `<div class="jl ${c}">${n}</div>` + cells.map((t,i) => `<div class="jc ${c} ${js === i ? 'on' : js >= 0 ? 'dim' : ''}">${t}</div>`).join('')).join('');
+};
+$('js-stage').onclick = e => { const b = e.target.closest('[data-j]'); if (b) { js = +b.dataset.j; drawJ(); } };
+drawJ();
+
+const PS = [
+ ['New','Sourced, not contacted yet','Leadey (Malik)',['Build the list from the ICP; three personas per company for small markets','Enrich emails only (3 credits each)','Check against suppression and do-not-contact before anyone is added'],'Search, enrichment, suppression list'],
+ ['In sequence','Being contacted by the workflow','Leadey workflow',['Evergreen sequence: 7 to 10 touches over email, LinkedIn, SMS and phone','Keep email volume matched to what SDRs can call','Review-before-enrolment holds anyone contacted before'],'Workflows, sending limits'],
+ ['Replied','Answered on any channel','SDR',['Workflow stops automatically on reply','SDR reads it in the inbox and sets the next status','Opt-outs go straight to suppression'],'Inbox'],
+ ['Positive','Interested, worth a call','SDR',['Enrich the mobile now, not before (33 credits)','Call with the full timeline in front of you','Shows on the client\'s page as a positive reply'],'Power Dialer, lead profile'],
+ ['Meeting booked','Time agreed with the client\'s closer','SDR, then Market Better',['Book on the client\'s calendar so Leadey picks it up','Claude writes the pre-call brief for the closer','meeting.booked puts the full context on the client\'s dashboard'],'Meetings, webhook, MCP'],
+ ['Held / no-show','The meeting date has passed','Market Better',['Mark attended or no-show after every meeting (sit rate depends on it)','No-show: start a reschedule follow-up','Held: ask the client for the outcome'],'Meeting attendance'],
+ ['Opportunity','Client is working the deal','Client, via Market Better',['Record the outcome when the client shares it','Won or lost feeds the V2 revenue view','Optional in V1'],'Opportunities (V2)']
+];
+const SO = [['Send me more info','Objection first, then the client\'s templated email'],['Call me back','Call task for the time they gave'],['Wrong person','Find the right contact at the company'],['Voicemail','Message, then email or SMS that mentions the call'],['Not interested (soft)','Lighter follow-up later'],['Do not contact','Flag it; no outreach from any campaign']];
+let ps = 3;
+const drawP = () => {
+ $('pipe').innerHTML = PS.map(([n,d],i) => `<button class="pst ${i === ps ? 'on' : ''}" data-p="${i}" aria-pressed="${i === ps}"><b>${n}</b><span>${d}</span></button>`).join('');
+ const [n,d,o,acts,feat] = PS[ps];
+ $('pdet').innerHTML = `<div><h3>${n}</h3><p class="note" style="margin:4px 0 0">${d}</p></div><div><span class="lbl">Owner</span><b>${o}</b></div><div><span class="lbl">Leadey feature</span><b>${feat}</b></div><ul>${acts.map(a => `<li>${a}</li>`).join('')}</ul>`;
+};
+$('sideout').innerHTML = `<span class="lbl">After a reply or a call</span>` + SO.map(([n,d]) => `<div class="so ${n === 'Do not contact' ? 'stop' : ''}"><b>${n}</b><span>${d}</span></div>`).join('');
+$('pipe').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { ps = +b.dataset.p; drawP(); } };
+drawP();
+
+const IT = [
+ ['V2','Hiring for a role the client solves','Leadey hiring signals on watched saved searches','Free to search; the job post is the opening line'],
+ ['V2','Evaluating a technology','Leadey buying-intent lookup on a company','Qualifies accounts and gives the SDR a reason to call'],
+ ['V2','Used a lead magnet or filled a form','Dima\'s pages (Arena roadmap, LYTIQS calculator, Utopia ring, TAC check) post to Leadey\'s inbound webhook','Small build: the pages already exist'],
+ ['V2+','Visited the client\'s website','LeadPipe names visitors and pages viewed, sends warm visitors to Leadey','Paid tool; needs each client\'s approval for a script on their site'],
+ ['V2+','Talking about the problem on LinkedIn','GrokBot social listening (hiring SDRs, complaining about a tool)','Auto-enriches and assigns to a rep'],
+ ['V2+','Attending a relevant event','Attendee lists scraped per industry event','Event-specific opener']
+];
+$('itbl').innerHTML = `<div class="ir ih"><span>When</span><span>Signal</span><span>Where it comes from</span><span>Note</span></div>` + IT.map(([v,sg,src,nt]) => `<div class="ir"><span class="chip ${v === 'V2' ? 'f-adapt' : 'f-ret'}">${v}</span><b>${sg}</b><span>${src}</span><span class="nt">${nt}</span></div>`).join('');
+const AI = [['Dan + Mike','Agree the status names above, the same for every client'],['Dan + team','Build the workflow with its side outcomes, as a draft first'],['Joseph','Tag every campaign with its client (client:arena, client:tac, client:statarius)'],['Joseph + Malik','Load Dima\'s suppression list and TAC/Arena booked leads as do-not-contact'],['Leadey','Connect each client\'s Calendly or calendar so bookings sync'],['Mike','"Send me more info" templates per client, drafted with Claude'],['Joseph','meeting.booked webhook into the client dashboard'],['Mike + SDRs','Mark every past meeting attended or no-show'],['Joseph','SMS: buy a number and complete US compliance'],['Dan + Mike','Cold call scripts per client, shared with SDRs and clients']];
+let aid = {}; try { aid = JSON.parse(localStorage.getItem('mb-ai') || '{}'); } catch (e) {}
+$('ai').innerHTML = AI.map(([w,t],i) => `<label class="q"><input type="checkbox" id="ai${i}" ${aid[i] ? 'checked' : ''}><span class="chip c-mb">${w}</span><span>${t}</span></label>`).join('');
+$('ai').onchange = e => { aid[e.target.id.slice(2)] = e.target.checked; try { localStorage.setItem('mb-ai', JSON.stringify(aid)); } catch (er) {} };
+
+const DK = [
+ ['keep','Internal "All clients" view','One card per client: sends, replies, positives, booked, onboarding progress, copy client link.'],
+ ['keep','Client page layout','KPI strip, "Where we are" checklist, weekly charts, positive replies, campaign list. Clients already know it.'],
+ ['keep','Private links and date ranges','No client logins; 7, 30, 90 days and all time.'],
+ ['keep','Next.js app on Vercel','Moves to Market Better\'s Vercel with the same client links.'],
+ ['keep','Lead magnet pages','Stay live with the same links. Connected to Leadey as an intent source in V2.'],
+ ['keep','History since August','Loaded once from Dima\'s export so charts don\'t start at zero.'],
+ ['replace','Instantly + HeyReach API sync','Leadey API and webhooks.'],
+ ['replace','Bookings entered by hand','Leadey merges Calendly and calendar bookings automatically.'],
+ ['replace','Operating Hub Google Sheet','A small settings table in Supabase.'],
+ ['drop','Reply portal and Neon database','Replies live in Leadey\'s inbox.'],
+ ['drop','Reply bot','Built on Instantly; a Slack alert can come back later on Leadey webhooks.'],
+ ['later','Throughline full funnel','Content, website and LinkedIn through to closed revenue, per channel. V2.'],
+ ['later','AI insight box','"Where is the funnel leaking?" on the dashboard. V3.']
+];
+const DL = {all:'All',keep:'Keep',replace:'Replace with Leadey',drop:'Drop',later:'Later'};
+const DC = {keep:'f-keep',replace:'f-repl',drop:'f-ret',later:'f-adapt'};
+let flt = 'all';
+const drawDk = () => {
+ $('flt').innerHTML = Object.entries(DL).map(([k,l]) => `<button data-f="${k}" aria-pressed="${k === flt}">${l} <span class="ct">${k === 'all' ? DK.length : DK.filter(d => d[0] === k).length}</span></button>`).join('');
+ $('dk').innerHTML = DK.filter(d => flt === 'all' || d[0] === flt).map(([k,t,d]) => `<div class="app"><span class="chip ${DC[k]}" style="width:max-content">${DL[k]}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
+};
+$('flt').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { flt = b.dataset.f; drawDk(); } };
+drawDk();
+
+$('rules').innerHTML = [['Leadey is the source of truth','The dashboard reads with a read-only key and never writes back.'],['One app, one database, one sync','Plus one webhook endpoint. Nothing else to run.'],['No client logins','Private links, as today.'],['Reuse before building','Dima\'s screens stay; only the data source changes.'],['Nothing new without a user','A feature goes in when the team or a client asks for it.'],['Documented as we go','Credentials and architecture in the company brain.']].map(([t,d]) => `<div class="rule"><b>${t}</b><span>${d}</span></div>`).join('');
+
+const G = [
+ ['Take over repo, API key, client tags','2026-12-03','2026-12-05','Dima transfers the repository and Vercel projects. Create a read-only Leadey key. Tag each client\'s campaigns in Leadey (client:arena, client:tac, client:statarius).'],
+ ['Claude on Leadey, first weekly report','2026-12-03','2026-12-10','Connect the company Claude account to Leadey\'s MCP server and the company brain. Produce the first weekly report from Connor\'s Arena prompt.'],
+ ['Sync, database, internal view','2026-12-08','2026-12-12','Scheduled sync into Supabase, load Dima\'s history, rebuild the "All clients" view on Leadey data.'],
+ ['Client pages, booked-meeting sync','2026-12-14','2026-12-19','Client pages on Leadey data; meeting.booked webhook brings full lead context onto each client\'s page.'],
+ ['Side by side with Dima\'s dashboard','2026-12-19','2026-12-26','Both dashboards run; we compare numbers client by client before switching.'],
+ ['Switch client links','2026-12-29','2026-12-29','Same links now served by the new app. Dima\'s hosting can be turned off.']
+];
+const t = d => Date.parse(d) / 864e5, g0 = t('2026-12-01'), g1 = t('2027-01-01'), gx = d => (t(d) - g0) / (g1 - g0) * 100;
+const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+let gs = 0;
+const drawG = () => {
+ const ticks = ['2026-12-01','2026-12-08','2026-12-15','2026-12-22','2026-12-29'];
+ const day = d => 'Dec ' + Number(d.slice(8));
+ $('gantt').innerHTML = `<div class="gax"><span></span><div>${ticks.map(d => `<i style="left:${gx(d)}%">${day(d)}</i>`).join('')}${t(today) >= g0 && t(today) <= g1 ? `<em style="left:${gx(today)}%"></em>` : ''}</div></div>` + G.map(([nm,a,b],i) => `<button class="grow" data-g="${i}" aria-pressed="${i === gs}"><span>${nm}</span><div>${a === b ? `<s style="left:calc(${gx(a)}% - 9px)"></s>` : `<u style="left:${gx(a)}%;width:${gx(b) - gx(a) + 100/31}%"></u>`}<em style="left:${gx(today)}%"></em></div></button>`).join('');
+ const [nm,a,b,d] = G[gs];
+ $('gdet').innerHTML = `<h3>${nm}</h3><p class="note" style="margin:0">${a === b ? day(a) : day(a) + ' to ' + day(b)}</p><p>${d}</p>`;
+};
+$('gantt').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { gs = +b.dataset.g; drawG(); } };
+drawG();
+
+const Q = [['Leadey','Can the API return emails sent and people reached per campaign?'],['Leadey','Are LinkedIn invites, accepts and replies available through the API?'],['Leadey','Which lead status marks a positive reply, for every client?'],['Leadey','One workspace with a tag per client, or a workspace per client?'],['Dima','Repository and Vercel projects transferred to Market Better'],['Dima','Data export delivered'],['Mike','Approve the client-page metrics, tag naming and Dec 19 target']];
+let qd = {}; try { qd = JSON.parse(localStorage.getItem('mb-qs') || '{}'); } catch (e) {}
+const drawQ = () => { $('qs').innerHTML = Q.map(([w,q],i) => `<label class="q"><input type="checkbox" id="q${i}" ${qd[i] ? 'checked' : ''}><span class="chip c-mb">${w}</span><span>${q}</span></label>`).join(''); };
+$('qs').onchange = e => { const i = e.target.id.slice(1); qd[i] = e.target.checked; try { localStorage.setItem('mb-qs', JSON.stringify(qd)); } catch (er) {} };
+drawQ();
+
+$('later').innerHTML = [['V1.1','Small extras once V1 is in use: Slack alerts for positive replies and bookings, Utopia and LYTIQS pages, SDR leaderboard.'],['V2','Intent as a second way in (hiring signals, buying intents, lead magnets, then website visitors, LinkedIn listening and events), plus the full funnel through to revenue.'],['V3','AI insights on the dashboard and automatic recommendations.']].map(([v,d]) => `<div class="lt"><b>${v}</b><span>${d}</span></div>`).join('');
+}
+</script>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+$('readout2').innerHTML = [['5','channels: email, phone, LinkedIn, SMS, WhatsApp'],['3','credits per email found'],['33','credits per mobile found'],['22','webhook events'],['1','inbox for every reply']].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+
+const st = [
+ ['Find','Search companies and people; hiring signals; saved searches re-run on a schedule.',['Search','Signals']],
+ ['Enrich','Email and mobile lookups, paid only when found. Fields you already have are skipped.',['Credits']],
+ ['Campaign','An audience: a live filter plus pinned leads. Not a sequence.',['Campaigns']],
+ ['Workflow','A trigger, then steps: email, LinkedIn, call task, SMS, WhatsApp, wait, condition.',['Workflows']],
+ ['Call','Power Dialer queue with lead context, dispositions, recordings and transcripts.',['Power Dialer']],
+ ['Reply','Every channel lands in one inbox; a reply stops the lead\'s workflow.',['Inbox']],
+ ['Book','Meetings merged from Calendly, Leadey and Google or Outlook, each tied to a lead.',['Meetings']],
+ ['Measure','Meetings booked, sit rate, dials, pipeline. Same numbers through the API.',['Analytics','API']]
+];
+$('route2').insertAdjacentHTML('beforeend', st.map(([n,d,t],i) => `<div class="st"><div class="dot">${i+1}</div><h3>${n}</h3><p>${d}</p><div style="display:flex;flex-wrap:wrap;gap:6px">${t.map(x => `<span class="tool">${x}</span>`).join('')}</div></div>`).join(''));
+
+const map = [
+ ['Blitz API + Anfloy data sources','Search, signals and enrichment','Company and people search is free; credits only for emails and mobiles found.'],
+ ['Supabase de-duplication','Contacts','One canonical person across every campaign; creating a known person returns the existing one.'],
+ ['NeverBounce','Email enrichment','Emails are verified before Leadey returns them; bounces go to suppression.'],
+ ['Instantly + InboxKit mailboxes','Mailboxes, domains, sending limits','Gmail, Outlook or SMTP mailboxes rotate; warm-up and daily caps per mailbox. Malik is migrating ours.'],
+ ['HeyReach','LinkedIn workflow steps','Connection requests and messages inside the same workflow. Keep HeyReach until Rob\'s campaign moves.'],
+ ['Reply bot + Slack','Inbox + message.received webhook','Replies from every channel land on the lead and stop the workflow. Slack alerts can be rebuilt on the webhook.'],
+ ['Reply portal (Neon)','Inbox + lead timeline','Notes, calls, emails, SMS and meetings on one person-level timeline.'],
+ ['Calendly, entered by hand','Meetings','Calendly, Leadey and calendar bookings merged automatically and tied to the lead.'],
+ ['Dashboard reading Instantly API','Metrics API + webhooks','Same numbers as Leadey\'s own analytics; meeting.booked pushes in real time.'],
+ ['Claude on Anfloy\'s API key','Leadey MCP server','Claude works inside Leadey with each person\'s own login and permissions.']
+];
+$('map').innerHTML = map.map(([o,n,d]) => `<div class="mrow"><span class="old">${o}</span><span class="arr" aria-hidden="true">→</span><span class="new">${n}</span><p>${d}</p></div>`).join('');
+
+const br = [
+ ['go','Positive reply','SDR calls with full context and books the meeting. Lead leaves the sequence.'],
+ ['','Send me more info','Handle the objection first, then send the client\'s templated email (drafted with Claude over MCP).'],
+ ['','Not interested (soft)','Switch to a lighter follow-up: email, LinkedIn and a later check-in.'],
+ ['','Call me back','Create a call task for the time they gave; the lead stays warm.'],
+ ['','Wrong person','Search Leadey for the right contact at the same company and start them on the sequence.'],
+ ['','Voicemail','Leave a short message and follow with an email or SMS that references the call.'],
+ ['stop','Do not contact','Flag do-not-contact. No further outreach from any campaign.']
+];
+$('branches').innerHTML = br.map(([c,n,d]) => `<div class="br ${c}"><h3>${n}</h3><p>${d}</p></div>`).join('');
+
+const cr = [['Mobile number',33],['New contact discovered',15],['Email address',3],['Company profile',3],['Company from discovery',1],['UK do-not-call check',1]];
+$('credits').innerHTML = cr.map(([n,v]) => `<div class="row"><span>${n}</span><div class="t"><span class="${v>20?'r':''}" style="width:${v/33*100}%"></span></div><b>${v}</b></div>`).join('');
+
+const wh = [['Connect an SDR mailbox','Settings → Mailboxes → Connect'],['Set up SMS / buy a number','Settings → Phone Lines (US compliance forms)'],['Sending domains','Settings → Domains'],['Daily caps and warm-up','Settings → Sending Limits'],['Do-not-contact list','Settings → Suppression List'],['API keys and MCP','Settings → API Keys & MCP'],['Webhooks','Settings → Webhooks'],['Monthly booked-calls report','Analytics → 1M, then Analytics or Leaderboard'],['Connect calendars','Settings → Calendars']];
+$('where').innerHTML = wh.map(([a,b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+
+const ppl = [['Daniel Bell','CEO. Strategy, workflow design'],['Connor Berwick','Ops and reporting; built the Arena report'],['Sheraaz Khan','CSM, day-to-day point of contact'],['Malik','Email specialist; runs the migration'],['Tony Mwenze','SDR: Arena, LYTIQS'],['Abiy Mesfin','SDR: TAC, Statarius'],['Charles Ziggy','SDR: replaced Amanuel']];
+$('people').innerHTML = ppl.map(([n,r]) => `<div class="person"><b>${n}</b><span>${r}</span></div>`).join('');
+
+const todo = [['Mike','Pay Malik\'s invoice; it unlocks the email migration'],['Mike','Send the Statarius lead list'],['Dan','Top-level workflow doc and the email plan'],['Connor','Share the Claude prompt behind the Arena report'],['Joseph','LEADEY_API_KEY in Vercel; map metrics into the dashboard'],['Joseph','meeting.booked → client dashboard sync'],['Joseph','SMS: buy a number, complete US compliance'],['Anna','Updated TAC and Arena sheets → do-not-contact list in Leadey'],['Dan','Confirm whether the cold-call scripts were changed']];
+$('todo').innerHTML = todo.map(([w,t]) => `<div><span class="chip c-mb">${w}</span><span>${t}</span></div>`).join('');
+
+const views = {dima:$('v-dima'), leadey:$('v-leadey'), plan:$('v-plan')};
+const show = () => { const k = location.hash.slice(1) in views ? location.hash.slice(1) : 'dima'; for (const [n,v] of Object.entries(views)) { v.hidden = n !== k; $('t-'+n).setAttribute('aria-current', n === k ? 'page' : 'false'); } };
+window.addEventListener('hashchange', () => { show(); window.scrollTo(0,0); });
+show();
+}
+</script>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+const stats = [['68,975','people'],['145,437','companies'],['108,443','outreach events'],['49','campaigns'],['289','mailboxes'],['94','domains'],['11','apps on Vercel']];
+$('readout').innerHTML = stats.map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+
+const stations = [
+ ['Find','Target companies and people, with emails and phones.',[['Blitz',0],['Anfloy sources',1]]],
+ ['Store','Each person is saved once, with its source, so nobody is contacted twice.',[['Supabase',1]]],
+ ['Verify','Each email is checked before it is sent.',[['NeverBounce',0]]],
+ ['Send','About 20 emails a day per mailbox; LinkedIn runs alongside.',[['Instantly',0],['HeyReach',0]]],
+ ['Reply','Every 2 minutes the bot reads new replies and posts the positive ones to Slack with a draft.',[['Reply bot',1],['Slack',0]]],
+ ['Book','The prospect books on the client\'s Calendly, or an SDR calls the positive reply.',[['Calendly',0],['Phone',0]]],
+ ['Track','Every conversation, note, brief and booking is kept in the reply portal.',[['Reply portal',1]]],
+ ['Report','Sends, replies, positives and bookings roll up per client.',[['Dashboard',1]]]
+];
+$('route').insertAdjacentHTML('beforeend', stations.map(([n,d,t],i) => `<div class="st"><div class="dot">${i+1}</div><h3>${n}</h3><p>${d}</p><div style="display:flex;flex-wrap:wrap;gap:6px">${t.map(([x,r]) => `<span class="tool${r?' r':''}">${x}</span>`).join('')}</div></div>`).join(''));
+
+const boxes = [
+ [20,80,76,'Blitz API',['Finds companies and people','with emails and phones'],0],
+ [20,200,76,'Anfloy data sources',['~10 data sources','Anfloy keeps them'],1],
+ [240,80,96,'Supabase',['Knowledge base','68,975 people','108,443 events'],1],
+ [240,230,76,'NeverBounce',['Checks every email','before it is sent'],0],
+ [460,80,96,'Instantly',['289 mailboxes, 94 domains','~20 sends a day each','Sends for all 5 clients'],0],
+ [460,230,76,'HeyReach',['LinkedIn from Mike\'s','and Rob\'s profiles'],0],
+ [460,360,76,'Claude API',['Drafts and briefs','On Anfloy\'s key'],1],
+ [680,80,76,'Reply bot',['Checks every 2 minutes','Instantly and LinkedIn'],1],
+ [680,200,76,'Slack',['#positive-replies','with a ready draft'],0],
+ [680,320,96,'Reply portal',['Reply inbox, notes,','briefs and bookings','Database: Neon'],1],
+ [900,80,96,'Dashboard',['Next.js on Vercel','Private link per client','Refreshed 08:00 UTC'],1],
+ [900,230,76,'Operating Hub',['Google Sheet with','each client\'s settings'],1],
+ [900,360,76,'Calendly',['The client\'s own','Booked meetings'],0]
+];
+$('boxes').innerHTML = boxes.map(([x,y,h,n,ls,r]) => `<g><rect x="${x}" y="${y}" width="180" height="${h}" rx="8" fill="${r?'var(--redt)':'var(--bg)'}" stroke="${r?'var(--red)':'var(--line)'}" stroke-width="1.5"/><text x="${x+14}" y="${y+24}" font-size="14" font-weight="600" fill="var(--ink)">${esc(n)}</text>${ls.map((l,i) => `<text x="${x+14}" y="${y+42+i*16}" font-size="12" fill="var(--soft)">${esc(l)}</text>`).join('')}</g>`).join('');
+
+const mb = [['Utopia',50,1],['Arena',25,1],['TAC',20,1],['Market Better',20,1],['DFY (Instantly)',170,0],['SDRs',4,0]];
+const total = mb.reduce((a,b) => a + b[1], 0);
+$('bar').innerHTML = [['InboxKit · 115',115,'var(--red)','#fff'],['Instantly DFY · 170',170,'var(--ink)','var(--bg)'],['',4,'var(--line)','var(--ink)']].map(([l,v,bg,fg]) => `<div style="width:${v/total*100}%;background:${bg};color:${fg}" title="${v} mailboxes">${l}</div>`).join('');
+$('rows').innerHTML = mb.map(([n,v,r]) => `<div class="row"><span>${n}</span><div class="t"><span class="${r?'r':''}" style="width:${v/170*100}%"></span></div><b>${v}</b></div>`).join('');
+
+const F = {keep:['Keep','f-keep'],adapt:['Adapt','f-adapt'],repl:['Replaced by Leadey','f-repl'],ret:['Retire','f-ret']};
+const own = [
+ ['Instantly','Sends every campaign; 289 mailboxes connected',0,'repl'],
+ ['InboxKit','115 mailboxes on 40 domains',1,'repl'],
+ ['HeyReach','LinkedIn from Mike\'s and Rob\'s profiles',0,'repl'],
+ ['Blitz API','Finds companies and people; builds SDR call lists',0,'repl'],
+ ['NeverBounce','Checks emails before sending',0,'repl'],
+ ['Slack','#positive-replies, internal channel, client channels',0,'keep'],
+ ['GitHub','Company brain and the code for every app',1,'keep'],
+ ['Vercel','Hosts all 11 apps and pages',1,'keep'],
+ ['Supabase','69k people, 108k events (handed over as a copy)',1,'keep'],
+ ['Neon Postgres','Reply portal database',1,'ret'],
+ ['Railway Postgres','Backup of onboarding form answers',1,'ret'],
+ ['Claude API','Reply drafts and pre-call briefs',1,'ret'],
+ ['Client dashboard','Private page per client with their numbers',1,'adapt'],
+ ['Reply bot','Posts positive replies to Slack',1,'repl'],
+ ['Reply portal','One inbox for replies, notes and bookings',1,'repl']
+];
+$('own').innerHTML = own.map(([n,d,a,f]) => `<tr><td data-l="Tool"><b>${n}</b></td><td data-l="What it does">${d}</td><td data-l="Owner today"><span class="chip ${a?'c-an':'c-mb'}">${a?'Anfloy':'Market Better'}</span></td><td data-l="On Leadey"><span class="chip ${F[f][1]}">${F[f][0]}</span></td></tr>`).join('');
+
+const apps = [
+ ['Client dashboard','Operations','One private page per client: sends, replies, positives, calls booked, who said what.','https://mb-command-center-khaki.vercel.app'],
+ ['Reply portal','Operations','One inbox for every reply across all clients, with notes, pre-call briefs and bookings.','https://mb-command-center-khaki.vercel.app/login'],
+ ['Reply bot','Operations','Checks Instantly and LinkedIn every 2 minutes and posts each positive reply to Slack. No page.','https://mb-reply-router.vercel.app/api/health'],
+ ['Client onboarding form','Operations','The form a new client fills in to give access to their marketing tools. Answers land in Notion.','https://marketbetter-onboarding.vercel.app'],
+ ['Prospect lists site','Market Better','Free custom lead lists sent to prospects who said yes.','https://marketbetter-lists.vercel.app'],
+ ['AI readiness roadmap','Arena','Lead magnet page for Arena prospects.','https://arena-ai-readiness-roadmap.vercel.app'],
+ ['AI briefs','Arena','Personalized briefs for Arena prospects who reply.','https://arena-strategic-ai-reports.vercel.app'],
+ ['Workforce calculator','LYTIQS','Lead magnet calculator for LYTIQS prospects.','https://lytiqs-workforce-signal-check.vercel.app/calculator'],
+ ['Smart ring page','Utopia','Landing page for Utopia\'s smart ring offer.','https://utopia-smart-fitness-ring.vercel.app'],
+ ['ACA exposure check','TAC','Lead magnet for TAC prospects. Built, not launched; needs TAC\'s sign-off.','https://tac-aca-exposure-check.vercel.app'],
+ ['Throughline demo','Sales','Demo account (NorthPeak) that shows prospects what reporting looks like.','https://throughline-northpeak.vercel.app']
+];
+$('apps').innerHTML = apps.map(([n,w,d,u]) => `<div class="app"><span class="who">${w}</span><h3>${n}</h3><p>${d}</p><a href="${u}">${u.replace('https://','')}</a></div>`).join('');
+
+const tree = [['brain/','Who Market Better is: company, founder, ICP, offers, outbound strategy.'],['clients/','One folder per client (arena, utopia, tac-benefits, lytiqs): campaigns and copy, lead lists, decisions, reports, landing page code, scripts.'],['knowledge/calls','Transcripts of recorded calls with Market Better and its clients, with a summary per call.'],['setup/','Playbooks and SOPs: outbound strategy, email style, mailbox plans, launch checklists, the Operating Hub, client onboarding.'],['apps/','Code for the dashboard, reply portal, reply bot, onboarding form and Throughline.'],['scripts/','Scripts that build lists, verify emails, publish pages and refresh the dashboard.'],['STATUS.md','Where every project stands today.'],['CLAUDE.md and .claude/rules','Instructions Claude reads first in every folder: what it is, how to work in it, what never to do.']];
+$('tree').innerHTML = tree.map(([n,d]) => `<div><b>${n}</b><span>${d}</span></div>`).join('');
+
+const data = [['people.csv','Every person: name, title, company, email, LinkedIn, phone where available, source','68,975'],['companies.csv','Every target company per client','145,437'],['journey.csv','One row per person per stage: contacted, replied, positive, booked, held, won','108,443'],['campaign_results.csv','Each campaign, from sent to booked','49 campaigns'],['suppression.csv','Bounces, opt-outs and never-contact addresses','MB only'],['Database copy','All of the above as one Postgres file to load into Supabase',''],['Reply portal database','Every conversation, note, brief and booking',''],['Lists and blocklists','Lead lists per client, competitor and opt-out blocklists','']];
+$('data').innerHTML = data.map(([f,c,s]) => `<tr><td><b>${f}</b></td><td>${c}</td><td class="num">${s}</td></tr>`).join('');
+const DQ = [
+ ['Status of the transfer',[
+  'We\'ve answered the Questions tab (GitHub, Vercel, Supabase, Neon, Railway, data destination and login owner), but the Checklist still shows "Waiting on…". When will the repository, the Vercel projects, the data and the logins arrive?']],
+ ['Details the sheet doesn\'t cover',[
+  'When the Vercel projects move to my team, do environment variables, cron jobs and domains move with them, or will I need to recreate any secrets?',
+  'The Data tab counts are as of Oct 28 and campaigns ran through November. Will the export you deliver be refreshed to the handoff date?',
+  'Does the repository contain any keys or secrets we should rotate after the transfer?']]
+];
+let qi = 0;
+$('dq').innerHTML = DQ.map(([g,qs]) => `<div class="dqb"><h3>${g}</h3>${qs.map(q => { qi++; return `<div class="q qq"><span class="qn">${qi}</span><span>${q}</span></div>`; }).join('')}</div>`).join('');
+$('dq-copy').onclick = async () => {
+ let k = 0; const txt = 'Handoff call with Dima: questions\n\n' + DQ.map(([g,qs]) => g + '\n' + qs.map(q => `${++k}. ${q}`).join('\n')).join('\n\n');
+ try { await navigator.clipboard.writeText(txt); $('dq-msg').textContent = 'Copied.'; } catch (e) { $('dq-msg').textContent = 'Copy was blocked here; select the text instead.'; }
+};
+}
+</script>
+</body>
+</html>
